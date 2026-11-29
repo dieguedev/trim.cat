@@ -53,7 +53,7 @@ export function HowItWorks() {
     <section
       id="como-funciona"
       aria-labelledby="como-funciona-title"
-      className="border-b-2 border-border bg-secondary-background"
+      className="border-b-2 border-border bg-background"
     >
       <div className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-6xl flex-col justify-center gap-12 px-4 py-20 md:gap-16">
         <div className="flex flex-col gap-4">
@@ -71,7 +71,10 @@ export function HowItWorks() {
         <ol className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
           {STEP_KEYS.map((key, i) => (
             <li key={key} className="min-w-0">
-              <Card className="h-full gap-5 px-6 shadow-none">
+              <Card
+                variant="secondary"
+                className="h-full gap-5 px-6 shadow-none"
+              >
                 <span
                   aria-hidden="true"
                   className="grid size-11 place-items-center rounded-base border-2 border-border bg-main font-heading text-xl"

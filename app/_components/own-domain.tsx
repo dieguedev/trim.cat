@@ -24,7 +24,7 @@ export function OwnDomain() {
     <section
       id="dominio-propio"
       aria-labelledby="dominio-propio-title"
-      className="border-b-2 border-border"
+      className="border-b-2 border-border bg-secondary-background"
     >
       <div className="mx-auto grid min-h-[calc(100svh-4rem)] w-full max-w-6xl content-center items-center gap-12 px-4 py-20 lg:grid-cols-2 lg:gap-16">
         <div className="flex flex-col gap-4">
@@ -43,11 +43,7 @@ export function OwnDomain() {
         </div>
 
         <div className="flex min-w-0 flex-col gap-8">
-          <Card
-            aria-hidden="true"
-            variant="secondary"
-            className="gap-3 px-6 shadow-none"
-          >
+          <Card aria-hidden="true" className="gap-3 px-6 shadow-none">
             <div className={FRAGMENT_CLASS}>
               <span className="truncate">
                 {SYSTEM_DOMAIN_HOST}/
