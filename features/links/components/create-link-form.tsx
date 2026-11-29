@@ -11,7 +11,13 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { NativeSelect } from '@/components/ui/native-select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import {
   createLink,
@@ -28,6 +34,10 @@ export function CreateLinkForm({ domains }: { domains: LinkDomain[] }) {
   const [domainId, setDomainId] = useState(domains[0]?.id);
   const choosesAlias =
     domains.find(domain => domain.id === domainId)?.choosesAlias ?? false;
+  const domainItems = domains.map(domain => ({
+    value: String(domain.id),
+    label: domain.host,
+  }));
   const errorMessage = useLinkErrorMessage();
   const [state, formAction, isPending] = useActionState<
     CreateLinkResult,
@@ -77,19 +87,24 @@ export function CreateLinkForm({ domains }: { domains: LinkDomain[] }) {
           {domains.length > 1 && (
             <div className="flex flex-col gap-2">
               <Label htmlFor="domainId">{t('create.domain')}</Label>
-              <NativeSelect
-                id="domainId"
+              <Select
                 name="domainId"
-                value={domainId}
-                onChange={event => setDomainId(Number(event.target.value))}
+                value={String(domainId)}
+                onValueChange={value => setDomainId(Number(value))}
+                items={domainItems}
                 disabled={isPending}
               >
-                {domains.map(domain => (
-                  <option key={domain.id} value={domain.id}>
-                    {domain.host}
-                  </option>
-                ))}
-              </NativeSelect>
+                <SelectTrigger id="domainId">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {domainItems.map(item => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
           )}
 

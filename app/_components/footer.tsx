@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { GITHUB_REPO_URL, SITE_NAME } from '@/lib/site';
+import { LocaleSwitcher } from '@/features/locale/components/locale-switcher';
 
 const LINK_CLASS = 'inline-flex min-h-11 items-center';
 
@@ -51,9 +52,12 @@ export function Footer() {
             </ul>
           </nav>
         </div>
-        <p className="border-t-2 border-border pt-6 text-sm">
-          © {new Date().getFullYear()} {SITE_NAME}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t-2 border-border pt-6">
+          <p className="text-sm">
+            © {new Date().getFullYear()} {SITE_NAME}
+          </p>
+          <LocaleSwitcher />
+        </div>
       </div>
     </footer>
   );
