@@ -20,12 +20,12 @@ export default async function Dashboard({ searchParams }: DashboardProps) {
   return (
     <div className="container mx-auto flex flex-col gap-12 px-4 py-10">
       <div className="mx-auto w-full max-w-5xl">
-        <ClicksOverview userId={session.user.id} />
-      </div>
-      <div className="mx-auto w-full max-w-5xl">
         <Suspense fallback={<div className="text-center">{t('loading')}</div>}>
           <CreateLink userId={session.user.id} />
         </Suspense>
+      </div>
+      <div className="mx-auto w-full max-w-5xl">
+        <ClicksOverview userId={session.user.id} />
       </div>
       <div className="mx-auto w-full max-w-5xl">
         <LinksTable

@@ -280,8 +280,6 @@
     "range": "Últims {days} dies",
     "noData": "Encara no hi ha dades.",
     "overview": {
-      "title": "Resum de clics",
-      "chartTitle": "Clics dels últims {days} dies",
       "topLinks": "Més visitats"
     },
     "trend": {
