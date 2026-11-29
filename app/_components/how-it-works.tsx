@@ -28,13 +28,15 @@ const STEP_FRAGMENTS = {
   ),
   share: (
     <div className={`${FRAGMENT_CLASS} justify-between`}>
-      <span className="truncate">{SYSTEM_DOMAIN_HOST}/{EXAMPLE_ALIAS}</span>
+      <span className="truncate">
+        {SYSTEM_DOMAIN_HOST}/{EXAMPLE_ALIAS}
+      </span>
       <span className="flex shrink-0 items-center gap-2">
-        <span className="flex h-8 items-center gap-1 border-2 border-border bg-secondary-background px-2 font-sans font-bold">
+        <span className="flex h-8 items-center gap-1 rounded-base border-2 border-border bg-secondary-background px-2 font-sans font-bold">
           <MousePointerClick className="size-4" />
           128
         </span>
-        <span className="grid size-8 place-items-center border-2 border-border bg-main">
+        <span className="grid size-8 place-items-center rounded-base border-2 border-border bg-main">
           <Copy className="size-4" />
         </span>
       </span>
