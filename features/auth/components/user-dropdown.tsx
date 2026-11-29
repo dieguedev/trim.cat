@@ -5,7 +5,6 @@ import {
   HomeIcon,
   LayoutDashboard,
   LogOut,
-  Settings,
 } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -64,10 +63,6 @@ export function UserDropdown({ username, children }: Props) {
               <span>{t('dashboard')}</span>
             </Link>
           )}
-        </DropdownMenuItem>
-        <DropdownMenuItem>
-          <Settings />
-          <span>{t('settings')}</span>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         {children && (

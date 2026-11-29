@@ -2,6 +2,7 @@ import { auth } from '@/lib/auth/auth';
 import { headers } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { LinkStats } from '@/features/clicks/components/link-stats';
+import { LinkHeader } from '@/features/links/components/link-header';
 
 interface LinkStatsPageProps {
   params: Promise<{ id: string }>;
@@ -16,7 +17,8 @@ export default async function LinkStatsPage({ params }: LinkStatsPageProps) {
   if (!Number.isInteger(linkId) || linkId <= 0) notFound();
 
   return (
-    <div className="container mx-auto max-w-5xl px-4 py-10">
+    <div className="container mx-auto flex max-w-5xl flex-col gap-8 px-4 py-10">
+      <LinkHeader id={linkId} userId={session.user.id} />
       <LinkStats id={linkId} userId={session.user.id} />
     </div>
   );

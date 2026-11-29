@@ -128,6 +128,15 @@
 
 }
   
+@utility bg-hatch {
+  background-color: var(--secondary-background);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 3px,
+    color-mix(in oklch, var(--foreground) 40%, transparent) 3px 4.5px
+  );
+}
+
 @utility link-underline {
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;

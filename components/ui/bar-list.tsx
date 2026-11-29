@@ -14,10 +14,16 @@ export interface BarListItem {
 interface BarListProps {
   items: BarListItem[];
   ranked?: boolean;
+  color?: string;
   className?: string;
 }
 
-export function BarList({ items, ranked = false, className }: BarListProps) {
+export function BarList({
+  items,
+  ranked = false,
+  color = 'var(--main)',
+  className,
+}: BarListProps) {
   const max = Math.max(...items.map(item => item.value), 1);
 
   return (
@@ -28,6 +34,7 @@ export function BarList({ items, ranked = false, className }: BarListProps) {
             item={item}
             rank={ranked ? index + 1 : undefined}
             share={item.value / max}
+            color={color}
           />
         </li>
       ))}
@@ -39,15 +46,16 @@ interface BarRowProps {
   item: BarListItem;
   rank?: number;
   share: number;
+  color: string;
 }
 
-function BarRow({ item, rank, share }: BarRowProps) {
+function BarRow({ item, rank, share, color }: BarRowProps) {
   const content = (
     <>
       <span
         aria-hidden
-        style={{ width: `${share * 100}%` }}
-        className="absolute inset-y-0 left-0 -z-10 rounded-lg bg-main/35 transition-colors group-hover:bg-main/55"
+        style={{ width: `${share * 100}%`, backgroundColor: color }}
+        className="absolute inset-y-0 left-0 -z-10 min-w-2 rounded-lg border-2 border-border"
       />
       {rank !== undefined && (
         <span className="w-4 shrink-0 text-foreground/50 tabular-nums">

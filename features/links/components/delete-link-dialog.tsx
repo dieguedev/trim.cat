@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import {
   AlertDialog,
@@ -25,7 +26,13 @@ import type { LinkSummary } from '@/domain/links/link-service';
 
 type DeletableLink = Pick<LinkSummary, 'id' | 'address'>;
 
-export function DeleteLinkDialog({ link }: { link: DeletableLink }) {
+interface DeleteLinkDialogProps {
+  link: DeletableLink;
+  redirectTo?: string;
+}
+
+export function DeleteLinkDialog({ link, redirectTo }: DeleteLinkDialogProps) {
+  const router = useRouter();
   const t = useTranslations('Links.delete');
   const errorMessage = useLinkErrorMessage();
   const [open, setOpen] = useState(false);
@@ -41,8 +48,9 @@ export function DeleteLinkDialog({ link }: { link: DeletableLink }) {
   const handleDelete = () => {
     startTransition(async () => {
       const result = await deleteLink(link.id);
-      if (result.status === 'success') setOpen(false);
-      else setError(result.error);
+      if (result.status !== 'success') return setError(result.error);
+      setOpen(false);
+      if (redirectTo) router.push(redirectTo);
     });
   };
 

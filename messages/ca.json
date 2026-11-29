@@ -119,7 +119,8 @@
     "newTab": "(s'obre en una pestanya nova)"
   },
   "Dashboard": {
-    "loading": "Carregant..."
+    "loading": "Carregant...",
+    "greeting": "Hola, {name}"
   },
   "Ui": {
     "pagination": {
@@ -233,6 +234,12 @@
       "label": "Estadístiques de {address}",
       "trigger": "Estadístiques"
     },
+    "detail": {
+      "back": "Els teus enllaços",
+      "destination": "Destinació:",
+      "created": "Creat",
+      "totalClicks": "Clics en total"
+    },
     "list": {
       "title": "Els teus enllaços",
       "noResultsTitle": "Cap resultat",
@@ -278,7 +285,6 @@
   "Clicks": {
     "clicks": "Clics",
     "range": "Últims {days} dies",
-    "rangeNote": "Dades dels últims {days} dies",
     "noData": "Encara no hi ha dades.",
     "overview": {
       "topLinks": "Més visitats"
@@ -286,11 +292,6 @@
     "trend": {
       "new": "Nou",
       "comparison": "respecte al període anterior"
-    },
-    "link": {
-      "back": "Els teus enllaços",
-      "destination": "Destinació:",
-      "summary": "Creat el {date} · <count>{clicks}</count> clics en total"
     },
     "breakdowns": {
       "devices": "Dispositius",
@@ -317,6 +318,26 @@
         "browser": "Desconegut",
         "os": "Desconegut"
       }
+    },
+    "kpi": {
+      "total": "Clics - {days} dies",
+      "today": "Clics avui",
+      "yesterday": "Ahir: {count}",
+      "links": "Enllaços",
+      "linksWithClicks": "{count} amb clics en {days} dies",
+      "peak": "Millor dia"
+    },
+    "chart": {
+      "title": "Clics per dia",
+      "clicks": "Clics",
+      "peak": "Millor dia",
+      "empty": "Sense clics",
+      "today": "Avui",
+      "day": "{date}: {count, plural, one {# clic} other {# clics}}"
+    },
+    "highlight": {
+      "mostActive": "El teu enllaç més actiu aquesta setmana és <link></link>",
+      "none": "Aquesta setmana encara no hi ha clics."
     }
   }
 }

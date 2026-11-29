@@ -8,6 +8,7 @@ export interface Breakdown {
   key: string;
   title: string;
   items: ChartItem[];
+  color: string;
 }
 
 export function BreakdownTabs({ breakdowns }: { breakdowns: Breakdown[] }) {
@@ -22,7 +23,7 @@ export function BreakdownTabs({ breakdowns }: { breakdowns: Breakdown[] }) {
           </TabsTrigger>
         ))}
       </TabsList>
-      {breakdowns.map(({ key, items }) => (
+      {breakdowns.map(({ key, items, color }) => (
         <TabsContent key={key} value={key} className="mt-4">
           {items.length === 0 ? (
             <p className="py-8 text-center text-sm text-foreground/70">
@@ -30,6 +31,7 @@ export function BreakdownTabs({ breakdowns }: { breakdowns: Breakdown[] }) {
             </p>
           ) : (
             <BarList
+              color={color}
               items={items.map((item, index) => ({
                 id: `${index}-${item.label}`,
                 label: item.label,

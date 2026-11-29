@@ -56,8 +56,8 @@ export function CreateLinkForm({ domains }: { domains: LinkDomain[] }) {
     state.status === 'success' && state.link !== dismissed ? state.link : null;
 
   return (
-    <section aria-labelledby="create-heading" className="flex flex-col gap-4">
-      <h2 id="create-heading" className="text-2xl">
+    <section aria-labelledby="create-heading" className="flex flex-col gap-3">
+      <h2 id="create-heading" className="sr-only">
         {t('title')}
       </h2>
 

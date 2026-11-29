@@ -6,12 +6,14 @@ import {
   type ClickScope,
 } from '@/domain/repositories/click-repository';
 import {
+  countLinks,
   findLinkForUser,
   findLinksByIds,
   type LinkSummary,
 } from '@/domain/links/link-service';
 
 export const STATS_RANGE_DAYS = 30;
+export const ACTIVE_RANGE_DAYS = 7;
 const TOP_LIMIT = 5;
 const BREAKDOWN_LIMIT = 6;
 
@@ -32,7 +34,11 @@ export type TopLink = {
   clicks: number;
 };
 
-export type ClicksOverview = ClicksTrend & { topLinks: TopLink[] };
+export type ClicksOverview = ClicksTrend & {
+  topLinks: TopLink[];
+  linkCount: number;
+  linksWithClicks: number;
+};
 
 export type LinkStats = ClicksTrend & {
   link: LinkSummary;
@@ -76,25 +82,42 @@ export async function getClicksOverview(params: {
 }): Promise<ClicksOverview> {
   const { userId, days = STATS_RANGE_DAYS } = params;
 
-  const [trend, byLink] = await Promise.all([
+  const [trend, byLink, linkCount] = await Promise.all([
     getTrend({ userId }, days),
     countClicksByLink(userId, sinceDaysAgo(days)),
+    countLinks(userId),
   ]);
 
-  const top = byLink.slice(0, TOP_LIMIT);
+  const topLinks = await toTopLinks(byLink.slice(0, TOP_LIMIT), userId);
+
+  return { ...trend, topLinks, linkCount, linksWithClicks: byLink.length };
+}
+
+export async function getMostActiveLink(params: {
+  userId: string;
+  days?: number;
+}): Promise<TopLink | null> {
+  const { userId, days = ACTIVE_RANGE_DAYS } = params;
+  const byLink = await countClicksByLink(userId, sinceDaysAgo(days));
+  const [top] = await toTopLinks(byLink.slice(0, 1), userId);
+  return top ?? null;
+}
+
+async function toTopLinks(
+  counts: { urlId: number; clicks: number }[],
+  userId: string,
+): Promise<TopLink[]> {
   const links = await findLinksByIds(
-    top.map(t => t.urlId),
+    counts.map(count => count.urlId),
     userId,
   );
   const linksById = new Map(links.map(link => [link.id, link]));
 
-  const topLinks = top.flatMap(({ urlId, clicks }) => {
+  return counts.flatMap(({ urlId, clicks }) => {
     const link = linksById.get(urlId);
     if (!link) return [];
     return [{ id: link.id, slug: link.slug, address: link.address, clicks }];
   });
-
-  return { ...trend, topLinks };
 }
 
 export async function getLinkStats(params: {

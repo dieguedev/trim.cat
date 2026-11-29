@@ -1,13 +1,8 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, CornerDownRight } from 'lucide-react';
-import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Panel, PanelSection, PanelTitle } from '@/components/ui/panel';
 import { StackedBar } from '@/components/ui/stacked-bar';
-import {
-  getLinkStats,
-  STATS_RANGE_DAYS,
-} from '@/domain/services/stats-service';
+import { getLinkStats } from '@/domain/services/stats-service';
 import { numberFormat } from '@/lib/utils/number-format';
 import {
   toChartItems,
@@ -16,7 +11,7 @@ import {
   type DeviceKey,
 } from '@/features/clicks/labels';
 import { BreakdownTabs } from '@/features/clicks/components/breakdown-tabs';
-import { ClicksAreaChart } from '@/features/clicks/components/clicks-area-chart';
+import { DailyClicksChart } from '@/features/clicks/components/daily-clicks-chart';
 import { TrendBadge } from '@/features/clicks/components/trend-badge';
 
 const DEVICE_COLORS: Record<DeviceKey, string> = {
@@ -39,15 +34,16 @@ export async function LinkStats({ id, userId }: LinkStatsProps) {
 
   const t = await getTranslations('Clicks');
   const locale = await getLocale();
-  const format = await getFormatter();
 
   const breakdown = (
     key: BreakdownKey,
+    color: string,
     items: Parameters<typeof toChartItems>[0],
     kind: BreakdownKind,
   ) => ({
     key,
     title: t(`breakdowns.${key}`),
+    color,
     items: toChartItems(items, kind, {
       locale,
       other: t('labels.other'),
@@ -55,7 +51,7 @@ export async function LinkStats({ id, userId }: LinkStatsProps) {
     }),
   });
 
-  const { link, series, total, previousTotal } = stats;
+  const { series, total, previousTotal } = stats;
   const devices = toDeviceItems(stats.devices).map(({ device, clicks }) => ({
     id: device,
     label: t(`devices.${device}`),
@@ -66,49 +62,6 @@ export async function LinkStats({ id, userId }: LinkStatsProps) {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-col gap-3">
-        <Link
-          href="/dashboard"
-          className="inline-flex w-fit items-center gap-1.5 text-sm text-foreground/70 link-underline hover:text-foreground"
-        >
-          <ArrowLeft aria-hidden className="size-4" />
-          {t('link.back')}
-        </Link>
-        <h1 className="min-w-0 truncate font-mono text-2xl sm:text-3xl">
-          <a
-            href={`//${link.address}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={link.address}
-            className="link-underline"
-          >
-            {link.address}
-          </a>
-        </h1>
-        <p className="flex min-w-0 items-center gap-1.5 text-foreground/70">
-          <CornerDownRight aria-hidden className="size-4 shrink-0" />
-          <span className="sr-only">{t('link.destination')}</span>
-          <a
-            href={link.fullUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={link.fullUrl}
-            className="truncate font-mono text-sm link-underline hover:text-foreground"
-          >
-            {link.fullUrl}
-          </a>
-        </p>
-        <p className="text-sm text-foreground/70">
-          {t.rich('link.summary', {
-            date: format.dateTime(link.createdAt, { dateStyle: 'long' }),
-            clicks: numberFormat(link.clicks),
-            count: chunks => <span className="tabular-nums">{chunks}</span>,
-          })}
-          {' · '}
-          {t('rangeNote', { days: STATS_RANGE_DAYS })}
-        </p>
-      </header>
-
       <Panel>
         <PanelSection>
           <PanelTitle>{t('clicks')}</PanelTitle>
@@ -118,7 +71,7 @@ export async function LinkStats({ id, userId }: LinkStatsProps) {
             </span>
             <TrendBadge current={total} previous={previousTotal} />
           </div>
-          <ClicksAreaChart data={series} />
+          <DailyClicksChart data={series} />
         </PanelSection>
         <PanelSection className="border-t-2 border-border">
           <PanelTitle>{t('breakdowns.devices')}</PanelTitle>
@@ -135,8 +88,13 @@ export async function LinkStats({ id, userId }: LinkStatsProps) {
           <PanelTitle>{t('breakdowns.where')}</PanelTitle>
           <BreakdownTabs
             breakdowns={[
-              breakdown('countries', stats.countries, 'country'),
-              breakdown('cities', stats.cities, 'city'),
+              breakdown(
+                'countries',
+                'var(--chart-2)',
+                stats.countries,
+                'country',
+              ),
+              breakdown('cities', 'var(--chart-5)', stats.cities, 'city'),
             ]}
           />
         </PanelSection>
@@ -144,9 +102,19 @@ export async function LinkStats({ id, userId }: LinkStatsProps) {
           <PanelTitle>{t('breakdowns.how')}</PanelTitle>
           <BreakdownTabs
             breakdowns={[
-              breakdown('referrers', stats.referrers, 'referrer'),
-              breakdown('browsers', stats.browsers, 'browser'),
-              breakdown('os', stats.os, 'os'),
+              breakdown(
+                'referrers',
+                'var(--chart-3)',
+                stats.referrers,
+                'referrer',
+              ),
+              breakdown(
+                'browsers',
+                'var(--chart-4)',
+                stats.browsers,
+                'browser',
+              ),
+              breakdown('os', 'var(--chart-1)', stats.os, 'os'),
             ]}
           />
         </PanelSection>
