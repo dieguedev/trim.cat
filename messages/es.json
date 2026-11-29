@@ -52,11 +52,11 @@
     "title": "Tu dominio, <highlight>tus alias</highlight>",
     "intro": "Pronto podrás conectar tu propio dominio y elegir la palabra que quieras al final de cada enlace, en lugar de un alias generado.",
     "exampleDomain": "tudominio.com",
-    "exampleAlias": "charla",
+    "exampleAlias": "recetas",
     "points": {
       "root": {
         "title": "El alias, en la raíz",
-        "text": "Enlaces como tudominio.com/charla, sin prefijos ni rutas de usuario."
+        "text": "Enlaces como tudominio.com/recetas, sin prefijos ni rutas de usuario."
       },
       "yours": {
         "title": "Solo para ti",
@@ -119,7 +119,8 @@
     "newTab": "(se abre en una pestaña nueva)"
   },
   "Dashboard": {
-    "loading": "Cargando..."
+    "loading": "Cargando...",
+    "greeting": "Hola, {name}"
   },
   "Ui": {
     "pagination": {
@@ -189,15 +190,17 @@
   "Links": {
     "create": {
       "title": "Acorta una URL",
-      "description": "Añade la URL a acortar para generar un enlace corto en trim.cat. Si tienes un dominio propio verificado, puedes elegirlo y ponerle un alias personalizado.",
-      "url": "URL a acortar",
+      "url": "Destino",
+      "urlPlaceholder": "https://url-a-acortar.com",
       "domain": "Dominio",
-      "alias": "Alias personalizado (opcional)",
+      "alias": "Alias",
       "aliasPlaceholder": "mi-enlace",
-      "submit": "Acortar URL",
+      "aliasGenerated": "se genera solo",
+      "submit": "Acortar",
       "pending": "Acortando...",
       "result": "Tu enlace corto:",
-      "open": "Abrir {address}"
+      "open": "Abrir {address}",
+      "another": "Crear otro"
     },
     "copy": {
       "label": "Copiar {address}",
@@ -230,6 +233,12 @@
     "stats": {
       "label": "Estadísticas de {address}",
       "trigger": "Estadísticas"
+    },
+    "detail": {
+      "back": "Tus enlaces",
+      "destination": "Destino:",
+      "created": "Creado",
+      "totalClicks": "Clics en total"
     },
     "list": {
       "title": "Tus enlaces",
@@ -278,18 +287,11 @@
     "range": "Últimos {days} días",
     "noData": "Sin datos todavía.",
     "overview": {
-      "title": "Resumen de Clics",
-      "chartTitle": "Clics en los últimos {days} días",
       "topLinks": "Más visitados"
     },
     "trend": {
       "new": "Nuevo",
       "comparison": "respecto al periodo anterior"
-    },
-    "link": {
-      "back": "Tus enlaces",
-      "destination": "Destino:",
-      "summary": "Creado el {date} · <count>{clicks}</count> Clics en total"
     },
     "breakdowns": {
       "devices": "Dispositivos",
@@ -297,7 +299,9 @@
       "cities": "Ciudades",
       "referrers": "Orígenes",
       "browsers": "Navegadores",
-      "os": "Sistemas operativos"
+      "os": "Sistemas operativos",
+      "where": "Dónde",
+      "how": "Cómo llegan"
     },
     "devices": {
       "mobile": "Móvil",
@@ -314,6 +318,26 @@
         "browser": "Desconocido",
         "os": "Desconocido"
       }
+    },
+    "kpi": {
+      "total": "Clics - {days} días",
+      "today": "Clics hoy",
+      "yesterday": "Ayer: {count}",
+      "links": "Enlaces",
+      "linksWithClicks": "{count} con clics en {days} días",
+      "peak": "Mejor día"
+    },
+    "chart": {
+      "title": "Clics por día",
+      "clicks": "Clics",
+      "peak": "Mejor día",
+      "empty": "Sin clics",
+      "today": "Hoy",
+      "day": "{date}: {count, plural, one {# clic} other {# clics}}"
+    },
+    "highlight": {
+      "mostActive": "Tu enlace más activo esta semana es <link></link>",
+      "none": "Esta semana todavía no hay clics."
     }
   }
 }

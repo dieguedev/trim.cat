@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth/auth';
 import { headers } from 'next/headers';
 import { getTranslations } from 'next-intl/server';
 import { redirect } from 'next/navigation';
+import { DashboardGreeting } from '@/app/_components/dashboard-greeting';
 import { CreateLink } from '@/features/links/components/create-link';
 import { LinksTable } from '@/features/links/components/links-table';
 import { ClicksOverview } from '@/features/clicks/components/clicks-overview';
@@ -18,22 +19,22 @@ export default async function Dashboard({ searchParams }: DashboardProps) {
   const t = await getTranslations('Dashboard');
 
   return (
-    <div className="container mx-auto flex flex-col gap-12 px-4 py-10">
-      <div className="mx-auto w-full max-w-5xl">
-        <ClicksOverview userId={session.user.id} />
-      </div>
-      <div className="mx-auto w-full max-w-5xl">
+    <div className="container mx-auto flex max-w-5xl flex-col gap-10 px-4 py-10">
+      <div className="flex flex-col gap-6">
+        <DashboardGreeting
+          userId={session.user.id}
+          username={session.user.username}
+        />
         <Suspense fallback={<div className="text-center">{t('loading')}</div>}>
           <CreateLink userId={session.user.id} />
         </Suspense>
       </div>
-      <div className="mx-auto w-full max-w-5xl">
-        <LinksTable
-          userId={session.user.id}
-          query={q}
-          page={page ? Number(page) : undefined}
-        />
-      </div>
+      <ClicksOverview userId={session.user.id} />
+      <LinksTable
+        userId={session.user.id}
+        query={q}
+        page={page ? Number(page) : undefined}
+      />
     </div>
   );
 }

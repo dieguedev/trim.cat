@@ -4,11 +4,11 @@ import { cn } from "@/lib/utils/cn"
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
-    <div className="relative w-full overflow-auto">
+    <div className="relative w-full overflow-auto rounded-base border-2 border-border">
       <table
         data-slot="table"
         className={cn(
-          "w-full caption-bottom border-2 border-border text-sm",
+          "w-full caption-bottom text-sm",
           className,
         )}
         {...props}

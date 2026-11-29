@@ -216,6 +216,10 @@ export type LinksPage = {
   pageCount: number;
 };
 
+export async function countLinks(userId: string): Promise<number> {
+  return countUrlsByUser({ userId });
+}
+
 export async function listLinks(params: {
   userId: string;
   query?: string;

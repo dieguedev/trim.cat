@@ -94,7 +94,7 @@ export async function LinksTable({
               />
             ))}
           </ItemGroup>
-          <div className="hidden shadow-shadow md:block">
+          <div className="hidden rounded-base shadow-shadow md:block">
             <Table>
               <TableHeader>
                 <TableRow className="bg-main text-main-foreground">

@@ -8,7 +8,7 @@ import { headers } from 'next/headers';
 import { getTranslations } from 'next-intl/server';
 import { auth } from '@/lib/auth/auth';
 import { UserDropdown } from '@/features/auth/components/user-dropdown';
-import { LocaleSwitcher } from '@/features/locale/components/locale-switcher';
+import { LocaleMenuItems } from '@/features/locale/components/locale-menu-items';
 import { GITHUB_REPO_URL, SITE_NAME } from '@/lib/site';
 
 export async function Header() {
@@ -29,13 +29,12 @@ export async function Header() {
           </div>
 
           <div className="flex gap-2 sm:gap-3 items-center">
-            <LocaleSwitcher />
             <Button
               link
               href={GITHUB_REPO_URL}
               variant="neutral"
               target="_blank"
-              className="group hidden sm:inline-flex"
+              className="group"
             >
               {shortNumberFormat(starAmount)}{' '}
               <Star className="transition-[rotate,fill] duration-500 ease-ui group-hover:rotate-[72deg] group-hover:fill-main" />
@@ -49,7 +48,9 @@ export async function Header() {
                 }
               />
             ) : (
-              <UserDropdown username={session.user.username} />
+              <UserDropdown username={session.user.username}>
+                <LocaleMenuItems />
+              </UserDropdown>
             )}
           </div>
         </div>

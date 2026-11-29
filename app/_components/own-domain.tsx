@@ -1,11 +1,8 @@
-import { ArrowDown, ChartColumn, Globe, LockKeyhole } from 'lucide-react';
+import { ChartColumn, Globe, LockKeyhole } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Card } from '@/components/ui/card';
 import { HighlightedText } from '@/components/ui/highlighted-text';
+import { Retype } from '@/components/ui/retype';
 import { SYSTEM_DOMAIN_HOST } from '@/lib/site';
-
-const FRAGMENT_CLASS =
-  'flex min-h-14 items-center rounded-base border-2 border-border bg-secondary-background px-3 py-2 font-mono text-sm';
 
 const ALIAS_CLASS = 'font-bold text-main';
 
@@ -24,7 +21,7 @@ export function OwnDomain() {
     <section
       id="dominio-propio"
       aria-labelledby="dominio-propio-title"
-      className="border-b-2 border-border"
+      className="border-b-2 border-border bg-secondary-background"
     >
       <div className="mx-auto grid min-h-[calc(100svh-4rem)] w-full max-w-6xl content-center items-center gap-12 px-4 py-20 lg:grid-cols-2 lg:gap-16">
         <div className="flex flex-col gap-4">
@@ -43,25 +40,23 @@ export function OwnDomain() {
         </div>
 
         <div className="flex min-w-0 flex-col gap-8">
-          <Card
+          <div
             aria-hidden="true"
-            variant="secondary"
-            className="gap-3 px-6 shadow-none"
+            className="flex min-h-20 items-center rounded-base border-2 border-border bg-secondary-background px-5 py-3 font-mono text-lg shadow-shadow sm:min-h-24 sm:px-6 sm:text-2xl"
           >
-            <div className={FRAGMENT_CLASS}>
-              <span className="truncate">
-                {SYSTEM_DOMAIN_HOST}/
-                <span className={ALIAS_CLASS}>{GENERATED_ALIAS}</span>
-              </span>
-            </div>
-            <ArrowDown className="size-5 self-center" />
-            <div className={FRAGMENT_CLASS}>
-              <span className="truncate">
-                {t('exampleDomain')}/
-                <span className={ALIAS_CLASS}>{t('exampleAlias')}</span>
-              </span>
-            </div>
-          </Card>
+            <Retype
+              className="truncate"
+              segments={[
+                { from: SYSTEM_DOMAIN_HOST, to: t('exampleDomain') },
+                { from: '/', to: '/' },
+                {
+                  from: GENERATED_ALIAS,
+                  to: t('exampleAlias'),
+                  className: ALIAS_CLASS,
+                },
+              ]}
+            />
+          </div>
 
           <ul className="flex flex-col gap-6">
             {POINTS.map(({ key, Icon }) => (

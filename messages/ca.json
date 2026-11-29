@@ -52,11 +52,11 @@
     "title": "El teu domini, <highlight>els teus àlies</highlight>",
     "intro": "Aviat podràs connectar el teu domini propi i triar la paraula que vulguis al final de cada enllaç, en lloc d'un àlies generat.",
     "exampleDomain": "elteudomini.cat",
-    "exampleAlias": "xerrada",
+    "exampleAlias": "receptes",
     "points": {
       "root": {
         "title": "L'àlies, a l'arrel",
-        "text": "Enllaços com elteudomini.cat/xerrada, sense prefixos ni rutes d'usuari."
+        "text": "Enllaços com elteudomini.cat/receptes, sense prefixos ni rutes d'usuari."
       },
       "yours": {
         "title": "Només per a tu",
@@ -119,7 +119,8 @@
     "newTab": "(s'obre en una pestanya nova)"
   },
   "Dashboard": {
-    "loading": "Carregant..."
+    "loading": "Carregant...",
+    "greeting": "Hola, {name}"
   },
   "Ui": {
     "pagination": {
@@ -189,15 +190,17 @@
   "Links": {
     "create": {
       "title": "Escurça una URL",
-      "description": "Afegeix l'URL que vols escurçar per generar un enllaç curt a trim.cat. Si tens un domini propi verificat, pots triar-lo i posar-hi un àlies personalitzat.",
-      "url": "URL per escurçar",
+      "url": "Destí",
+      "urlPlaceholder": "https://url-per-escurcar.com",
       "domain": "Domini",
-      "alias": "Àlies personalitzat (opcional)",
+      "alias": "Àlies",
       "aliasPlaceholder": "el-meu-enllac",
-      "submit": "Escurça l'URL",
+      "aliasGenerated": "es genera sol",
+      "submit": "Escurça",
       "pending": "Escurçant...",
       "result": "El teu enllaç curt:",
-      "open": "Obre {address}"
+      "open": "Obre {address}",
+      "another": "Crea’n un altre"
     },
     "copy": {
       "label": "Copia {address}",
@@ -230,6 +233,12 @@
     "stats": {
       "label": "Estadístiques de {address}",
       "trigger": "Estadístiques"
+    },
+    "detail": {
+      "back": "Els teus enllaços",
+      "destination": "Destinació:",
+      "created": "Creat",
+      "totalClicks": "Clics en total"
     },
     "list": {
       "title": "Els teus enllaços",
@@ -278,18 +287,11 @@
     "range": "Últims {days} dies",
     "noData": "Encara no hi ha dades.",
     "overview": {
-      "title": "Resum de clics",
-      "chartTitle": "Clics dels últims {days} dies",
       "topLinks": "Més visitats"
     },
     "trend": {
       "new": "Nou",
       "comparison": "respecte al període anterior"
-    },
-    "link": {
-      "back": "Els teus enllaços",
-      "destination": "Destinació:",
-      "summary": "Creat el {date} · <count>{clicks}</count> clics en total"
     },
     "breakdowns": {
       "devices": "Dispositius",
@@ -297,7 +299,9 @@
       "cities": "Ciutats",
       "referrers": "Orígens",
       "browsers": "Navegadors",
-      "os": "Sistemes operatius"
+      "os": "Sistemes operatius",
+      "where": "On",
+      "how": "Com hi arriben"
     },
     "devices": {
       "mobile": "Mòbil",
@@ -314,6 +318,26 @@
         "browser": "Desconegut",
         "os": "Desconegut"
       }
+    },
+    "kpi": {
+      "total": "Clics - {days} dies",
+      "today": "Clics avui",
+      "yesterday": "Ahir: {count}",
+      "links": "Enllaços",
+      "linksWithClicks": "{count} amb clics en {days} dies",
+      "peak": "Millor dia"
+    },
+    "chart": {
+      "title": "Clics per dia",
+      "clicks": "Clics",
+      "peak": "Millor dia",
+      "empty": "Sense clics",
+      "today": "Avui",
+      "day": "{date}: {count, plural, one {# clic} other {# clics}}"
+    },
+    "highlight": {
+      "mostActive": "El teu enllaç més actiu aquesta setmana és <link></link>",
+      "none": "Aquesta setmana encara no hi ha clics."
     }
   }
 }

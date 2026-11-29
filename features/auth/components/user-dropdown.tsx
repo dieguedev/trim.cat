@@ -5,9 +5,9 @@ import {
   HomeIcon,
   LayoutDashboard,
   LogOut,
-  Settings,
 } from 'lucide-react';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import {
@@ -22,9 +22,10 @@ import { authClient } from '@/lib/auth/auth-client';
 
 interface Props {
   username: string;
+  children?: ReactNode;
 }
 
-export function UserDropdown({ username }: Props) {
+export function UserDropdown({ username, children }: Props) {
   const t = useTranslations('Auth.userMenu');
   const pathname = usePathname();
   const isInDashboard = pathname.startsWith('/dashboard');
@@ -63,11 +64,13 @@ export function UserDropdown({ username }: Props) {
             </Link>
           )}
         </DropdownMenuItem>
-        <DropdownMenuItem>
-          <Settings />
-          <span>{t('settings')}</span>
-        </DropdownMenuItem>
         <DropdownMenuSeparator />
+        {children && (
+          <>
+            {children}
+            <DropdownMenuSeparator />
+          </>
+        )}
         <DropdownMenuItem onClick={handleLogOut}>
           <LogOut />
           <span>{t('logOut')}</span>

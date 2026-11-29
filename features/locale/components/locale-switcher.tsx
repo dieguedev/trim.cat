@@ -1,60 +1,40 @@
 'use client';
 
-import { useTransition } from 'react';
-import { useRouter } from 'next/navigation';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Languages } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { LOCALES } from '@/lib/i18n/locale';
-import { setLocale } from '@/features/locale/actions/set-locale';
+import { useChangeLocale } from '@/features/locale/hooks/use-change-locale';
 
 export function LocaleSwitcher() {
   const t = useTranslations('LocaleSwitcher');
-  const locale = useLocale();
-  const router = useRouter();
-  const [isPending, startTransition] = useTransition();
-
-  const handleChange = (next: string) => {
-    startTransition(async () => {
-      await setLocale(next);
-      router.refresh();
-    });
-  };
+  const { locale, isPending, changeLocale } = useChangeLocale();
+  const items = LOCALES.map(option => ({ value: option, label: t(option) }));
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="neutral"
-          aria-label={t('label')}
-          title={t('label')}
-          disabled={isPending}
-          className="w-10 px-0 uppercase sm:w-auto sm:px-4"
-        >
-          <Languages aria-hidden />
-          <span className="hidden sm:inline">{locale}</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuLabel>{t('label')}</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuRadioGroup value={locale} onValueChange={handleChange}>
-          {LOCALES.map(option => (
-            <DropdownMenuRadioItem key={option} value={option} lang={option}>
-              {t(option)}
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Select
+      value={locale}
+      onValueChange={value => value && changeLocale(value)}
+      items={items}
+      disabled={isPending}
+    >
+      <SelectTrigger aria-label={t('label')} className="h-11 w-auto">
+        <Languages aria-hidden />
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent side="top" align="end">
+        {items.map(item => (
+          <SelectItem key={item.value} value={item.value} lang={item.value}>
+            {item.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
