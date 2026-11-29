@@ -43,7 +43,7 @@ export function OwnDomain() {
         </div>
 
         <div className="flex min-w-0 flex-col gap-8">
-          <Card aria-hidden="true" className="gap-3 px-6 shadow-none">
+          <Card aria-hidden="true" className="gap-3 px-6">
             <div className={FRAGMENT_CLASS}>
               <span className="truncate">
                 {SYSTEM_DOMAIN_HOST}/

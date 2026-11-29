@@ -71,10 +71,7 @@ export function HowItWorks() {
         <ol className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
           {STEP_KEYS.map((key, i) => (
             <li key={key} className="min-w-0">
-              <Card
-                variant="secondary"
-                className="h-full gap-5 px-6 shadow-none"
-              >
+              <Card variant="secondary" className="h-full gap-5 px-6">
                 <span
                   aria-hidden="true"
                   className="grid size-11 place-items-center rounded-base border-2 border-border bg-main font-heading text-xl"
