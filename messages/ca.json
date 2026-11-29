@@ -52,11 +52,11 @@
     "title": "El teu domini, <highlight>els teus àlies</highlight>",
     "intro": "Aviat podràs connectar el teu domini propi i triar la paraula que vulguis al final de cada enllaç, en lloc d'un àlies generat.",
     "exampleDomain": "elteudomini.cat",
-    "exampleAlias": "xerrada",
+    "exampleAlias": "receptes",
     "points": {
       "root": {
         "title": "L'àlies, a l'arrel",
-        "text": "Enllaços com elteudomini.cat/xerrada, sense prefixos ni rutes d'usuari."
+        "text": "Enllaços com elteudomini.cat/receptes, sense prefixos ni rutes d'usuari."
       },
       "yours": {
         "title": "Només per a tu",

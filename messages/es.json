@@ -52,11 +52,11 @@
     "title": "Tu dominio, <highlight>tus alias</highlight>",
     "intro": "Pronto podrás conectar tu propio dominio y elegir la palabra que quieras al final de cada enlace, en lugar de un alias generado.",
     "exampleDomain": "tudominio.com",
-    "exampleAlias": "charla",
+    "exampleAlias": "recetas",
     "points": {
       "root": {
         "title": "El alias, en la raíz",
-        "text": "Enlaces como tudominio.com/charla, sin prefijos ni rutas de usuario."
+        "text": "Enlaces como tudominio.com/recetas, sin prefijos ni rutas de usuario."
       },
       "yours": {
         "title": "Solo para ti",
