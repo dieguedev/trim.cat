@@ -1,17 +1,20 @@
 import { Copy, Link as LinkIcon, MousePointerClick } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Card } from '@/components/ui/card';
+import { PinnedSteps } from '@/components/ui/pinned-steps';
 import { HighlightedText } from '@/components/ui/highlighted-text';
 import { SYSTEM_DOMAIN_HOST } from '@/lib/site';
 
 const FRAGMENT_CLASS =
   'flex min-h-14 items-center gap-2 rounded-base border-2 border-border bg-secondary-background px-3 py-2 font-mono text-sm';
 
+const STAGE_CLASS =
+  'bg-[linear-gradient(to_right,#8080804D_1px,transparent_1px),linear-gradient(to_bottom,#80808090_1px,transparent_1px)] bg-[size:40px_40px] [&_.font-mono]:min-h-20 [&_.font-mono]:text-lg [&_.truncate]:whitespace-normal [&_.truncate]:break-all';
+
 const EXAMPLE_ALIAS = 'x7Kp2';
 
 const STEP_FRAGMENTS = {
   paste: (
-    <div className={FRAGMENT_CLASS}>
+    <div key="paste" className={FRAGMENT_CLASS}>
       <LinkIcon className="size-4 shrink-0" />
       <span className="truncate">
         https://docs.google.com/forms/d/e/1FAIpQLSf9kXq2bR7vTzW/viewform?usp=sf_link
@@ -19,7 +22,7 @@ const STEP_FRAGMENTS = {
     </div>
   ),
   alias: (
-    <div className={FRAGMENT_CLASS}>
+    <div key="alias" className={FRAGMENT_CLASS}>
       <span className="truncate">
         {SYSTEM_DOMAIN_HOST}/
         <span className="font-bold text-main">{EXAMPLE_ALIAS}</span>
@@ -27,7 +30,7 @@ const STEP_FRAGMENTS = {
     </div>
   ),
   share: (
-    <div className={`${FRAGMENT_CLASS} justify-between`}>
+    <div key="share" className={`${FRAGMENT_CLASS} justify-between`}>
       <span className="truncate">
         {SYSTEM_DOMAIN_HOST}/{EXAMPLE_ALIAS}
       </span>
@@ -55,44 +58,46 @@ export function HowItWorks() {
       aria-labelledby="como-funciona-title"
       className="border-b-2 border-border bg-background"
     >
-      <div className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-6xl flex-col justify-center gap-12 px-4 py-20 md:gap-16">
-        <div className="flex flex-col gap-4">
-          <h2
-            id="como-funciona-title"
-            className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
-          >
-            {t.rich('title', {
-              highlight: chunks => <HighlightedText>{chunks}</HighlightedText>,
-            })}
-          </h2>
-          <p className="max-w-2xl text-base sm:text-xl">{t('intro')}</p>
-        </div>
-
-        <ol className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
-          {STEP_KEYS.map((key, i) => (
-            <li key={key} className="min-w-0">
-              <Card variant="secondary" className="h-full gap-5 px-6">
-                <span
-                  aria-hidden="true"
-                  className="grid size-11 place-items-center rounded-base border-2 border-border bg-main font-heading text-xl"
-                >
-                  {i + 1}
-                </span>
-                <div aria-hidden="true">{STEP_FRAGMENTS[key]}</div>
-                <div className="flex flex-col gap-2">
-                  <h3 className="text-2xl font-bold tracking-tight">
-                    <span className="sr-only">
-                      {t('step', { number: i + 1 })}{' '}
-                    </span>
-                    {t(`steps.${key}.title`)}
-                  </h3>
-                  <p className="text-base">{t(`steps.${key}.text`)}</p>
-                </div>
-              </Card>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <PinnedSteps
+        header={
+          <div className="flex flex-col gap-4">
+            <h2
+              id="como-funciona-title"
+              className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
+            >
+              {t.rich('title', {
+                highlight: chunks => (
+                  <HighlightedText>{chunks}</HighlightedText>
+                ),
+              })}
+            </h2>
+            <p className="max-w-2xl text-base sm:text-xl">{t('intro')}</p>
+          </div>
+        }
+        steps={STEP_KEYS.map((key, i) => ({
+          key,
+          marker: (
+            <span
+              key="marker"
+              aria-hidden="true"
+              className="grid size-11 place-items-center rounded-base border-2 border-border bg-main font-heading text-xl"
+            >
+              {i + 1}
+            </span>
+          ),
+          visual: STEP_FRAGMENTS[key],
+          body: (
+            <div key="body" className="flex flex-col gap-2">
+              <h3 className="text-2xl font-bold tracking-tight">
+                <span className="sr-only">{t('step', { number: i + 1 })} </span>
+                {t(`steps.${key}.title`)}
+              </h3>
+              <p className="text-base">{t(`steps.${key}.text`)}</p>
+            </div>
+          ),
+        }))}
+        stageClassName={STAGE_CLASS}
+      />
     </section>
   );
 }
