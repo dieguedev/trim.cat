@@ -5,10 +5,10 @@ import { HighlightedText } from '@/components/ui/highlighted-text';
 import { SYSTEM_DOMAIN_HOST } from '@/lib/site';
 
 const FRAGMENT_CLASS =
-  'flex min-h-14 items-center gap-2 rounded-base border-2 border-border bg-secondary-background px-3 py-2 font-mono text-sm';
+  'flex min-h-14 items-center gap-2 rounded-base border-2 border-border bg-secondary-background px-3 py-2 font-mono text-sm shadow-shadow';
 
 const STAGE_CLASS =
-  'bg-[linear-gradient(to_right,#8080804D_1px,transparent_1px),linear-gradient(to_bottom,#80808090_1px,transparent_1px)] bg-[size:40px_40px] [&_.font-mono]:min-h-20 [&_.font-mono]:text-lg [&_.truncate]:whitespace-normal [&_.truncate]:break-all';
+  'bg-[linear-gradient(to_right,#8080804D_1px,transparent_1px),linear-gradient(to_bottom,#80808090_1px,transparent_1px)] bg-[size:40px_40px] [&_.font-mono]:min-h-20 [&_.font-mono]:text-lg';
 
 const EXAMPLE_ALIAS = 'x7Kp2';
 
@@ -16,7 +16,7 @@ const STEP_FRAGMENTS = {
   paste: (
     <div key="paste" className={FRAGMENT_CLASS}>
       <LinkIcon className="size-4 shrink-0" />
-      <span className="truncate">
+      <span className="break-all">
         https://docs.google.com/forms/d/e/1FAIpQLSf9kXq2bR7vTzW/viewform?usp=sf_link
       </span>
     </div>

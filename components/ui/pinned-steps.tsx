@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils/cn';
 
 const HEADER_OFFSET = 64;
@@ -68,20 +67,33 @@ export function PinnedSteps({
         {header}
 
         <div className="pinned:grid pinned:grid-cols-2 pinned:gap-8">
-          <ol className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8 pinned:grid-cols-1 pinned:gap-4">
+          <ol className="flex max-w-2xl flex-col pinned:max-w-none pinned:gap-4">
             {steps.map((step, i) => (
-              <li key={step.key} className="min-w-0">
-                <Card
-                  variant="secondary"
-                  data-active={i === active}
-                  className="h-full gap-5 px-6 pinned:grid pinned:grid-cols-[auto_1fr] pinned:items-center pinned:py-5 pinned:transition-[translate,box-shadow,opacity] pinned:duration-300 pinned:ease-ui pinned:data-[active=false]:translate-x-boxShadowX pinned:data-[active=false]:translate-y-boxShadowY pinned:data-[active=false]:opacity-60 pinned:data-[active=false]:shadow-none"
-                >
+              <li
+                key={step.key}
+                data-active={i === active}
+                className="grid min-w-0 grid-cols-[auto_1fr] gap-x-5 pinned:items-center pinned:rounded-base pinned:border-2 pinned:border-border pinned:bg-secondary-background pinned:px-6 pinned:py-5 pinned:shadow-shadow pinned:transition-[translate,box-shadow,opacity] pinned:duration-300 pinned:ease-ui pinned:data-[active=false]:translate-x-boxShadowX pinned:data-[active=false]:translate-y-boxShadowY pinned:data-[active=false]:opacity-60 pinned:data-[active=false]:shadow-none"
+              >
+                <div className="flex flex-col items-center">
                   {step.marker}
+                  {i < steps.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="w-0.5 flex-1 bg-border pinned:hidden"
+                    />
+                  )}
+                </div>
+                <div
+                  className={cn(
+                    'flex min-w-0 flex-col gap-5 pinned:pb-0',
+                    i < steps.length - 1 && 'pb-12',
+                  )}
+                >
+                  {step.body}
                   <div aria-hidden="true" className="pinned:hidden">
                     {step.visual}
                   </div>
-                  {step.body}
-                </Card>
+                </div>
               </li>
             ))}
           </ol>
