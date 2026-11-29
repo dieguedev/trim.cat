@@ -278,6 +278,7 @@
   "Clicks": {
     "clicks": "Clics",
     "range": "Últims {days} dies",
+    "rangeNote": "Dades dels últims {days} dies",
     "noData": "Encara no hi ha dades.",
     "overview": {
       "topLinks": "Més visitats"
@@ -297,7 +298,9 @@
       "cities": "Ciutats",
       "referrers": "Orígens",
       "browsers": "Navegadors",
-      "os": "Sistemes operatius"
+      "os": "Sistemes operatius",
+      "where": "On",
+      "how": "Com hi arriben"
     },
     "devices": {
       "mobile": "Mòbil",

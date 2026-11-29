@@ -278,6 +278,7 @@
   "Clicks": {
     "clicks": "Clics",
     "range": "Últimos {days} días",
+    "rangeNote": "Datos de los últimos {days} días",
     "noData": "Sin datos todavía.",
     "overview": {
       "topLinks": "Más visitados"
@@ -297,7 +298,9 @@
       "cities": "Ciudades",
       "referrers": "Orígenes",
       "browsers": "Navegadores",
-      "os": "Sistemas operativos"
+      "os": "Sistemas operativos",
+      "where": "Dónde",
+      "how": "Cómo llegan"
     },
     "devices": {
       "mobile": "Móvil",

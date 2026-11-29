@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, CornerDownRight } from 'lucide-react';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
+import { Panel, PanelSection, PanelTitle } from '@/components/ui/panel';
+import { StackedBar } from '@/components/ui/stacked-bar';
 import {
   getLinkStats,
   STATS_RANGE_DAYS,
@@ -11,12 +13,20 @@ import {
   toChartItems,
   toDeviceItems,
   type BreakdownKind,
+  type DeviceKey,
 } from '@/features/clicks/labels';
+import { BreakdownTabs } from '@/features/clicks/components/breakdown-tabs';
 import { ClicksAreaChart } from '@/features/clicks/components/clicks-area-chart';
-import { ClicksBarChart } from '@/features/clicks/components/clicks-bar-chart';
-import { DevicesDonutChart } from '@/features/clicks/components/devices-donut-chart';
-import { StatsCard } from '@/features/clicks/components/stats-card';
 import { TrendBadge } from '@/features/clicks/components/trend-badge';
+
+const DEVICE_COLORS: Record<DeviceKey, string> = {
+  mobile: 'var(--chart-1)',
+  desktop: 'var(--chart-5)',
+  tablet: 'var(--chart-3)',
+  other: 'var(--chart-4)',
+};
+
+type BreakdownKey = 'countries' | 'cities' | 'referrers' | 'browsers' | 'os';
 
 interface LinkStatsProps {
   id: number;
@@ -30,47 +40,29 @@ export async function LinkStats({ id, userId }: LinkStatsProps) {
   const t = await getTranslations('Clicks');
   const locale = await getLocale();
   const format = await getFormatter();
-  const range = t('range', { days: STATS_RANGE_DAYS });
 
-  const chartItems = (
+  const breakdown = (
+    key: BreakdownKey,
     items: Parameters<typeof toChartItems>[0],
     kind: BreakdownKind,
-  ) =>
-    toChartItems(items, kind, {
+  ) => ({
+    key,
+    title: t(`breakdowns.${key}`),
+    items: toChartItems(items, kind, {
       locale,
       other: t('labels.other'),
       unknown: t(`labels.unknown.${kind}`),
-    });
+    }),
+  });
 
   const { link, series, total, previousTotal } = stats;
-  const devices = toDeviceItems(stats.devices);
-  const breakdowns = [
-    {
-      title: t('breakdowns.countries'),
-      items: chartItems(stats.countries, 'country'),
-      color: 'chart-2',
-    },
-    {
-      title: t('breakdowns.cities'),
-      items: chartItems(stats.cities, 'city'),
-      color: 'chart-5',
-    },
-    {
-      title: t('breakdowns.referrers'),
-      items: chartItems(stats.referrers, 'referrer'),
-      color: 'chart-3',
-    },
-    {
-      title: t('breakdowns.browsers'),
-      items: chartItems(stats.browsers, 'browser'),
-      color: 'chart-4',
-    },
-    {
-      title: t('breakdowns.os'),
-      items: chartItems(stats.os, 'os'),
-      color: 'chart-1',
-    },
-  ] as const;
+  const devices = toDeviceItems(stats.devices).map(({ device, clicks }) => ({
+    id: device,
+    label: t(`devices.${device}`),
+    value: clicks,
+    valueLabel: numberFormat(clicks),
+    color: DEVICE_COLORS[device],
+  }));
 
   return (
     <div className="flex flex-col gap-8">
@@ -82,7 +74,7 @@ export async function LinkStats({ id, userId }: LinkStatsProps) {
           <ArrowLeft aria-hidden className="size-4" />
           {t('link.back')}
         </Link>
-        <h1 className="min-w-0 truncate font-heading text-2xl sm:text-3xl">
+        <h1 className="min-w-0 truncate font-mono text-2xl sm:text-3xl">
           <a
             href={`//${link.address}`}
             target="_blank"
@@ -101,7 +93,7 @@ export async function LinkStats({ id, userId }: LinkStatsProps) {
             target="_blank"
             rel="noopener noreferrer"
             title={link.fullUrl}
-            className="truncate link-underline hover:text-foreground"
+            className="truncate font-mono text-sm link-underline hover:text-foreground"
           >
             {link.fullUrl}
           </a>
@@ -112,38 +104,53 @@ export async function LinkStats({ id, userId }: LinkStatsProps) {
             clicks: numberFormat(link.clicks),
             count: chunks => <span className="tabular-nums">{chunks}</span>,
           })}
+          {' · '}
+          {t('rangeNote', { days: STATS_RANGE_DAYS })}
         </p>
       </header>
 
-      <StatsCard title={t('clicks')} description={range}>
-        <div className="mb-4 flex flex-wrap items-center gap-3">
-          <span className="font-heading text-4xl tabular-nums">
-            {numberFormat(total)}
-          </span>
-          <TrendBadge current={total} previous={previousTotal} />
-        </div>
-        <ClicksAreaChart data={series} />
-      </StatsCard>
+      <Panel>
+        <PanelSection>
+          <PanelTitle>{t('clicks')}</PanelTitle>
+          <div className="mb-2 flex flex-wrap items-center gap-3">
+            <span className="font-heading text-4xl tabular-nums">
+              {numberFormat(total)}
+            </span>
+            <TrendBadge current={total} previous={previousTotal} />
+          </div>
+          <ClicksAreaChart data={series} />
+        </PanelSection>
+        <PanelSection className="border-t-2 border-border">
+          <PanelTitle>{t('breakdowns.devices')}</PanelTitle>
+          {devices.length === 0 ? (
+            <p className="text-sm text-foreground/70">{t('noData')}</p>
+          ) : (
+            <StackedBar items={devices} />
+          )}
+        </PanelSection>
+      </Panel>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <StatsCard
-          title={t('breakdowns.devices')}
-          description={range}
-          isEmpty={devices.length === 0}
-        >
-          <DevicesDonutChart data={devices} />
-        </StatsCard>
-        {breakdowns.map(({ title, items, color }) => (
-          <StatsCard
-            key={title}
-            title={title}
-            description={range}
-            isEmpty={items.length === 0}
-          >
-            <ClicksBarChart data={items} color={color} />
-          </StatsCard>
-        ))}
-      </div>
+      <Panel className="lg:grid-cols-2">
+        <PanelSection className="gap-3">
+          <PanelTitle>{t('breakdowns.where')}</PanelTitle>
+          <BreakdownTabs
+            breakdowns={[
+              breakdown('countries', stats.countries, 'country'),
+              breakdown('cities', stats.cities, 'city'),
+            ]}
+          />
+        </PanelSection>
+        <PanelSection className="gap-3 border-t-2 border-border lg:border-t-0 lg:border-l-2">
+          <PanelTitle>{t('breakdowns.how')}</PanelTitle>
+          <BreakdownTabs
+            breakdowns={[
+              breakdown('referrers', stats.referrers, 'referrer'),
+              breakdown('browsers', stats.browsers, 'browser'),
+              breakdown('os', stats.os, 'os'),
+            ]}
+          />
+        </PanelSection>
+      </Panel>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { BarList } from '@/components/ui/bar-list';
+import { Panel, PanelSection, PanelTitle } from '@/components/ui/panel';
 import {
   getClicksOverview,
   STATS_RANGE_DAYS,
@@ -27,9 +28,9 @@ export async function ClicksOverview({ userId }: ClicksOverviewProps) {
         {t('range', { days: STATS_RANGE_DAYS })}
       </h2>
 
-      <div className="grid rounded-base border-2 border-border bg-secondary-background lg:grid-cols-[1.7fr_1fr]">
-        <div className="flex min-w-0 flex-col gap-2 p-6">
-          <h3 className="text-sm font-heading">{t('clicks')}</h3>
+      <Panel className="lg:grid-cols-[1.7fr_1fr]">
+        <PanelSection>
+          <PanelTitle>{t('clicks')}</PanelTitle>
           <div className="mb-2 flex flex-wrap items-center gap-3">
             <span className="font-heading text-4xl tabular-nums">
               {numberFormat(total)}
@@ -37,10 +38,10 @@ export async function ClicksOverview({ userId }: ClicksOverviewProps) {
             <TrendBadge current={total} previous={previousTotal} />
           </div>
           <ClicksAreaChart data={series} />
-        </div>
+        </PanelSection>
 
-        <div className="flex min-w-0 flex-col gap-2 border-t-2 border-border p-6 lg:border-t-0 lg:border-l-2">
-          <h3 className="text-sm font-heading">{t('overview.topLinks')}</h3>
+        <PanelSection className="border-t-2 border-border lg:border-t-0 lg:border-l-2">
+          <PanelTitle>{t('overview.topLinks')}</PanelTitle>
           {topLinks.length === 0 ? (
             <p className="py-8 text-center text-sm text-foreground/70">
               {t('noData')}
@@ -58,8 +59,8 @@ export async function ClicksOverview({ userId }: ClicksOverviewProps) {
               }))}
             />
           )}
-        </div>
-      </div>
+        </PanelSection>
+      </Panel>
     </section>
   );
 }
