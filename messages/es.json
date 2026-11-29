@@ -189,15 +189,17 @@
   "Links": {
     "create": {
       "title": "Acorta una URL",
-      "description": "Añade la URL a acortar para generar un enlace corto en trim.cat. Si tienes un dominio propio verificado, puedes elegirlo y ponerle un alias personalizado.",
-      "url": "URL a acortar",
+      "url": "Destino",
+      "urlPlaceholder": "https://url-a-acortar.com",
       "domain": "Dominio",
-      "alias": "Alias personalizado (opcional)",
+      "alias": "Alias",
       "aliasPlaceholder": "mi-enlace",
-      "submit": "Acortar URL",
+      "aliasGenerated": "se genera solo",
+      "submit": "Acortar",
       "pending": "Acortando...",
       "result": "Tu enlace corto:",
-      "open": "Abrir {address}"
+      "open": "Abrir {address}",
+      "another": "Crear otro"
     },
     "copy": {
       "label": "Copiar {address}",

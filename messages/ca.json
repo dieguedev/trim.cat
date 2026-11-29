@@ -189,15 +189,17 @@
   "Links": {
     "create": {
       "title": "Escurça una URL",
-      "description": "Afegeix l'URL que vols escurçar per generar un enllaç curt a trim.cat. Si tens un domini propi verificat, pots triar-lo i posar-hi un àlies personalitzat.",
-      "url": "URL per escurçar",
+      "url": "Destí",
+      "urlPlaceholder": "https://url-per-escurcar.com",
       "domain": "Domini",
-      "alias": "Àlies personalitzat (opcional)",
+      "alias": "Àlies",
       "aliasPlaceholder": "el-meu-enllac",
-      "submit": "Escurça l'URL",
+      "aliasGenerated": "es genera sol",
+      "submit": "Escurça",
       "pending": "Escurçant...",
       "result": "El teu enllaç curt:",
-      "open": "Obre {address}"
+      "open": "Obre {address}",
+      "another": "Crea’n un altre"
     },
     "copy": {
       "label": "Copia {address}",

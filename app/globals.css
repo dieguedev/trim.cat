@@ -50,6 +50,7 @@
   --animate-dot-pulse: dot-pulse 900ms linear infinite;
   --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
   --animate-star-spin: star-spin 12s linear infinite;
+  --animate-pop-in: pop-in 550ms var(--ease-ui) both;
 
   @keyframes star-grow {
     0%,
@@ -73,6 +74,27 @@
   @keyframes star-spin {
     to {
       transform: rotate(360deg);
+    }
+  }
+
+  @keyframes pop-in {
+    0% {
+      opacity: 0;
+      transform: translateY(6px) scale(0.4);
+    }
+    45% {
+      opacity: 1;
+      transform: translateY(-5px) scale(1.25);
+    }
+    70% {
+      transform: translateY(1px) scale(0.92);
+    }
+    85% {
+      transform: translateY(-1px) scale(1.04);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
   }
 
